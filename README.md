@@ -271,10 +271,6 @@ curl -k https://localhost:8080/health
 4. Add tests for new functionality
 5. Submit a pull request
 
-## License
-
-[Add your license information here]
-
 ## Additional Resources
 
 - [Internal Setup Guide](internal/README.md)
