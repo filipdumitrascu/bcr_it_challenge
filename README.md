@@ -1,4 +1,10 @@
-# BCR IT CHALLENGE
+# BCR IT Challenge 2025: 3rd place
+
+A secure digital-banking prototype built in a team of 4 at the **BCR IT Challenge** hackathon
+(May 2025), where it won **3rd place**.
+
+![Dashboard](docs/dashboard.png)
+
 # Contributors
 
 * [Radu Marin](https://github.com/radum157)
@@ -100,7 +106,7 @@ cd dashboard/
 
 ### 6. Access Services
 - **Frontend**: http://localhost:5173
-- **Grafana**: http://localhost:3000 (admin/GFPass0319)
+- **Grafana**: http://localhost:3000 (development credentials are set in `docker-compose.yml`)
 - **Prometheus**: http://localhost:9090
 
 ## Configuration
@@ -112,11 +118,11 @@ The application supports the following environment variables with sensible defau
 ```bash
 # Database Configuration
 CASS_USERNAME=backend          # Cassandra username
-CASS_PASSWORD=BPass0319        # Cassandra password
+CASS_PASSWORD=<password>       # must match the backend role in internal/schema.cql
 CASS_KEYSPACE=cass_keyspace    # Cassandra keyspace
 
 # Cache Configuration
-REDIS_PASSWORD=RPass0319       # Redis password
+REDIS_PASSWORD=<password>      # must match the Redis password in docker-compose.yml
 
 # Security Configuration
 JWT_SECRET=some_secret         # JWT signing secret
@@ -151,8 +157,7 @@ Pre-configured dashboards include:
 - User authentication patterns
 
 Access Grafana at http://localhost:3000 with credentials:
-- Username: `admin`
-- Password: `GFPass0319`
+- Username `admin`; the development password is set in `docker-compose.yml` (`GF_SECURITY_ADMIN_PASSWORD`). Change it before any real deployment.
 
 ## Security Features
 
@@ -218,7 +223,7 @@ npm run dev
 ### Database Management
 ```bash
 # Connect to Cassandra
-docker exec -it cassandraDB cqlsh -u admin -p CPass0319
+docker exec -it cassandraDB cqlsh -u admin -p <cassandra admin password from internal/schema.cql>
 
 # Connect to Redis
 docker exec -it redisDB redis-cli -a RPass0319
