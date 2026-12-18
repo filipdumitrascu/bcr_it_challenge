@@ -3,7 +3,7 @@
 A secure digital-banking prototype built in a team of 4 at the **BCR IT Challenge** hackathon
 (May 2025), where it won **3rd place**.
 
-![Dashboard](docs/dashboard.png)
+![Architecture: React frontend, Go backend with Redis cache and Cassandra, Prometheus and Grafana monitoring, offline K-means analysis](docs/architecture.png)
 
 # Contributors
 
